@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, WifiOff } from 'lucide-react';
+import { AlertTriangle, Loader2, WifiOff } from 'lucide-react';
 import { useDataSource } from '../services/dataSourceStatus';
 import { useTranslation } from '../contexts/LanguageContext';
 
@@ -42,6 +42,18 @@ export const DataSourceBanner: React.FC = () => {
     );
   }
   if (source === 'real') return null;
+
+  if (source === 'waking') {
+    return (
+      <div
+        role="status"
+        className="print:hidden w-full bg-sky-50 dark:bg-sky-950/60 border-b border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200 text-xs font-semibold px-4 py-2 flex items-center justify-center gap-2 text-center"
+      >
+        <Loader2 className="w-4 h-4 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+        <span>{t('wakingBanner')}</span>
+      </div>
+    );
+  }
 
   const message =
     source === 'mock-mode'

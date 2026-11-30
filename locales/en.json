@@ -566,6 +566,7 @@
   "ehO_employee": "employees",
   "ehO_unemployed": "unemployed people",
   "offlineBanner": "You're offline. Scheme pages you opened recently still open; search, eligibility checks and SetuAI need internet.",
+  "wakingBanner": "Waking up the server, this can take up to a minute on the first visit…",
   "pfGovtJob": "Do you or anyone in your family have a government job?",
   "pfIncomeTax": "Do you or anyone in your family pay income tax?",
   "pfBpl": "Is your family Below the Poverty Line (BPL card)?",
