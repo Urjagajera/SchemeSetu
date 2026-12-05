@@ -1285,7 +1285,6 @@ SchemeSetu/
 │   ├── data/                    the myScheme CSV (4,722 rows, grows weekly)
 │   └── reports/                 dry-run reports, audits, tag backups
 ├── docs/                        the frozen SRS, the project book, module notes, poster/
-├── brag-output/                 25-second launch video (brag.mp4) and its source
 ├── .github/workflows/           ci.yml (CI), new-schemes.yml (weekly myScheme check)
 ├── render.yaml, vercel.json     deployment
 └── package.json, vite.config.ts, vitest.config.ts, tailwind.config.js, tsconfig.json
@@ -1351,7 +1350,6 @@ SchemeSetu/
 | SRS as submitted (2026-10-21) | `docs/SchemeSetu-SRS.md` |
 | Project book (decisions, rules, history to 2026-10-13) | `docs/SchemeSetu-Project-Book.md` |
 | Exhibition poster (A3 PowerPoint + PDF, A4 Word + PDF) | `docs/poster/` |
-| Launch video (25 s, 1920×1080, voiceover) | `brag-output/brag.mp4` |
 
 ---
 
@@ -1450,3 +1448,4 @@ See section 1.4.
 | 2026-11-29 | **Decided (owner): Gujarati card titles first, summaries after.** The 2026-11-29 batch kept to its cap (122,268 of 120,000 tokens) and brought Gujarati to 239 titles and 241 summaries; at about 580 tokens per text, both together would need about 47 more days. Titles are the bold line on every card and cost less, so daily batches run `translate:cards -- gu --titles-only --max-tokens 120000` until all titles are stored, then summaries. | 8 |
 | 2026-11-30 | **Decided (owner): wait for a sleeping backend instead of showing sample data.** Opening the live site after a quiet spell always showed "Backend unreachable: you are seeing sample data": Render's free backend sleeps after 15 minutes and takes about 30-50 s to wake (Neon's free database pauses too), and the site fell back on the first failed request. Now a read-only request (GET) that gets no answer or a 5xx is retried for up to 75 s (2, 3, 5, then every 8 s) while a banner says "Waking up the server, this can take up to a minute on the first visit" (English, Hindi, Gujarati); only after that is it called unreachable. Requests that change something are never retried. Checked in a browser: without a backend the page waits with the waking banner, and recovers with real results when the backend comes up. (Keep-awake ping declined.) | 3.3, 11 |
 | 2026-12-05 | **Fixed before the Project-I presentation: silent read aloud, phone and tablet layout, and a skipped eligibility step.** (1) Read aloud: an empty voice list now means "not known yet" (it hid the button although speech worked); the browser is taken off pause before speaking (a paused reader stayed silent for ever); voices on the device come before online ones, and one that does not start in 5 s is replaced by the next; a "finish" too quick to be real counts as silence; SetuAI answers are read in the language they are written in, and both places say so when nothing can be played. (2) Layout: under 1280 px the menu links are in the menu button instead of running over the name; Search filters open from a button and cards choose their own number of columns; the dashboard's SetuAI card grows with its text; the filter button, footer text and SetuAI button no longer overlap. Checked by a script on 13 pages at 7 sizes (320 to 1376 px wide) in 3 languages: 102 findings before, none real after. (3) Eligibility wizard: "Next" on step 2 turned into the submit button during the click, so real browsers sent the form and skipped step 3 (category, residence, land, status questions); the buttons are now separate, and Enter on an earlier step goes to the next one. Tests: 630 frontend, 965 backend. | 5.3, 5.8, 11.5 |
+| 2026-12-05 | **Clean-up: unused files removed (owner's decision).** Removed `brag-output/` (the old 25-second launch video and its source), the old landing page (`src/pages/Landing/_archive/OldLanding.tsx` and the 8 components in `src/components/landing/`, with their one test), which no route used, and the untracked `pitch-video/` work folder; the final pitch video was kept outside the repository. Two tests no longer need to skip those folders. Kept on owner's word: `ProfileCompletion.tsx` and the old `scripts/` folder. | 14, 17 |

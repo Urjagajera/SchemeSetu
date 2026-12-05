@@ -4,7 +4,7 @@ import path from 'path';
 
 const root = path.resolve(__dirname, '..');
 const sources = (fs.readdirSync(root, { recursive: true }) as string[])
-  .filter((f) => f.endsWith('.tsx') && !f.includes('.test.') && !f.includes('_archive') && !f.toLowerCase().includes('landing'));
+  .filter((f) => f.endsWith('.tsx') && !f.includes('.test.'));
 
 describe('text sizes grow with the browser text-size setting', () => {
   it('no text size is fixed in pixels (text-[10px] and the like stay small when someone enlarges their text)', () => {

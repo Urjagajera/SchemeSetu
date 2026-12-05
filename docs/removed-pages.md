@@ -7,5 +7,6 @@ Files removed: `src/pages/Landing/MostarLanding.tsx`, `src/pages/Landing/mostar-
 Also removed: the `/home` route in `AppRoutes.tsx` and the `/home` special cases in `MainLayout.tsx` and `Navbar.tsx`, so
 `/home` now shows the normal 404 page with the usual navigation.
 
-Kept on purpose: the unrouted SchemeSetu landing pieces in `src/components/landing/` and the archived `OldLanding.tsx`.
+The unrouted SchemeSetu landing pieces in `src/components/landing/` and the archived `OldLanding.tsx` were kept at first,
+then removed on 2026-12-05 because nothing used them.
 `src/pages/RemovedPages.test.tsx` fails if the route, the files or any mention of Mostar comes back.

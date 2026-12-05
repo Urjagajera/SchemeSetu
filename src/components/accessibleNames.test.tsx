@@ -131,7 +131,7 @@ describe('one main area per page', () => {
     const path = await import('node:path');
     const root = path.resolve(__dirname, '..');
     const files = (fs.readdirSync(root, { recursive: true }) as string[])
-      .filter((f) => f.endsWith('.tsx') && !f.includes('.test.') && !f.includes('_archive') && !f.includes('landing'));
+      .filter((f) => f.endsWith('.tsx') && !f.includes('.test.'));
     const withMain = files.filter((f) => /<main\b/.test(fs.readFileSync(path.join(root, f), 'utf8')));
     expect(withMain.map((f) => f.split(path.sep).join('/'))).toEqual(['layouts/MainLayout.tsx']);
   });
