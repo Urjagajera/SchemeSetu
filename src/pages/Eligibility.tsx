@@ -148,6 +148,11 @@ export const Eligibility: React.FC = () => {
 
   const handleGuestSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Enter in a box on an earlier step means "next", not "send".
+    if (step < 3) {
+      setStep(step + 1);
+      return;
+    }
     setWizardSubmitted(true);
     evaluateEligibility(guestProfile);
   };
@@ -675,8 +680,11 @@ export const Eligibility: React.FC = () => {
               <div />
             )}
 
+            {/* The keys keep these two separate buttons. Without them React turns "Next" into the submit button in the
+                middle of the click, and the browser sends the form, skipping step 3. */}
             {step < 3 ? (
               <button
+                key="next"
                 type="button"
                 onClick={() => setStep(step + 1)}
                 className="flex items-center gap-1 px-5 py-2 bg-secondary text-white dark:bg-sky-500 dark:text-zinc-950 rounded-lg text-xs md:text-sm font-bold shadow-sm hover:opacity-90 active:scale-95 transition-all focus:outline-none"
@@ -685,6 +693,7 @@ export const Eligibility: React.FC = () => {
               </button>
             ) : (
               <button
+                key="find"
                 type="submit"
                 className="px-6 py-2 bg-primary hover:bg-secondary text-white dark:bg-sky-500 dark:text-zinc-950 rounded-lg text-xs md:text-sm font-bold shadow-md active:scale-95 transition-all focus:outline-none"
               >

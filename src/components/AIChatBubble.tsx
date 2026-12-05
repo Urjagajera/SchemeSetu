@@ -19,12 +19,11 @@ export const AIChatBubble: React.FC = () => {
         onClick={() => navigate('/ai')}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="flex items-center gap-2 bg-secondary text-white dark:bg-sky-500 rounded-full px-4 py-3 shadow-xl hover:opacity-90 transition-all font-bold text-sm border-2 border-white dark:border-zinc-800"
+        aria-label={t('aiShortcut')}
+        title={t('aiShortcut')}
+        className="flex items-center gap-2 bg-secondary text-white dark:bg-sky-500 rounded-full px-4 py-3 md:p-3.5 shadow-xl hover:opacity-90 transition-all font-bold text-sm border-2 border-white dark:border-zinc-800"
       >
         <Bot className="w-5 h-5 animate-pulse" />
-        <span className="max-w-0 overflow-hidden md:group-hover:max-w-xs transition-all whitespace-nowrap hidden md:inline">
-          {t('aiShortcut')}
-        </span>
         <span className="md:hidden">AI</span>
       </motion.button>
     </div>

@@ -245,7 +245,7 @@ export const Dashboard: React.FC = () => {
           </section>
           
           {/* AI Shortcut Card */}
-          <div className="bg-gradient-to-br from-primary to-secondary dark:from-zinc-900 dark:to-zinc-950 text-white rounded-xl p-6 shadow-sm flex flex-col justify-between h-48 border border-outline-variant/10">
+          <div className="bg-gradient-to-br from-primary to-secondary dark:from-zinc-900 dark:to-zinc-950 text-white rounded-xl p-6 shadow-sm flex flex-col justify-between gap-4 min-h-48 border border-outline-variant/10">
             <div>
               <div className="w-10 h-10 rounded-full bg-white/10 dark:bg-zinc-800 flex items-center justify-center mb-4">
                 <Bot className="w-5 h-5 text-sky-300" />

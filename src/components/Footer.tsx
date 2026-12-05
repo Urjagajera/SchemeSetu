@@ -63,7 +63,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom copyright */}
-        <div className="pt-8 border-t border-outline-variant dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="pt-8 pb-12 md:pb-0 md:pr-16 border-t border-outline-variant dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-xs text-on-surface-variant dark:text-zinc-500 text-center md:text-left">
             {t('footerCopy')}
           </div>

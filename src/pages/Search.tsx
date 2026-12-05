@@ -143,13 +143,13 @@ export const Search: React.FC = () => {
       </div>
 
       {/* Main filter-card columns grid */}
-      <div className="flex flex-col lg:flex-row gap-8 items-start relative">
+      <div className="flex flex-col xl:flex-row gap-8 items-start relative">
         
-        {/* Mobile Filter Toggle FAB */}
+        {/* Filter button on phones and tablets, stacked above the SetuAI button (AIChatBubble) */}
         <button
           onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
           aria-label={t('refineSearch')}
-          className="lg:hidden fixed bottom-20 right-6 z-40 bg-primary dark:bg-zinc-800 text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center focus:outline-none"
+          className="xl:hidden fixed bottom-36 right-4 md:bottom-24 md:right-6 z-40 bg-primary dark:bg-zinc-800 text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center focus:outline-none"
         >
           <SlidersHorizontal className="w-5 h-5" />
           {activeCount > 0 && (
@@ -162,12 +162,12 @@ export const Search: React.FC = () => {
         {/* Filters Sidebar - Desktop */}
         <FilterSidebar
           {...sidebarProps}
-          className="hidden lg:block w-[21.6rem] shrink-0 sticky top-24"
+          className="hidden xl:block w-[21.6rem] shrink-0 sticky top-24"
         />
 
         {/* Filters Drawer - Mobile */}
         {mobileFilterOpen && (
-          <div className="lg:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex justify-end">
+          <div className="xl:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex justify-end">
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
@@ -194,7 +194,7 @@ export const Search: React.FC = () => {
         )}
 
         {/* Schemes Results List */}
-        <div className="flex-grow w-full space-y-6">
+        <div className="flex-grow w-full min-w-0 space-y-6">
           {/* Sorting panel */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-zinc-900 p-4 border border-outline-variant dark:border-zinc-800 rounded-xl transition-colors">
             <span className="text-xs md:text-sm font-bold text-on-surface-variant dark:text-zinc-400">
@@ -216,7 +216,8 @@ export const Search: React.FC = () => {
             <LoadError onRetry={() => setAttempt((n) => n + 1)} />
           ) : schemes.length > 0 ? (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* As many columns as fit with cards at least 15.5rem wide, whatever else is beside the results */}
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15.5rem),1fr))] gap-6">
                 {schemes.map(s => (
                   <SchemeCard
                     key={s.id}

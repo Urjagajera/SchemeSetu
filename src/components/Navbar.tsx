@@ -40,15 +40,15 @@ export const Navbar: React.FC = () => {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2.5">
-          <img src="/logo.png" alt="SchemeSetu" className="h-9 w-auto" />
-          <span className="font-heading text-lg font-extrabold tracking-tight text-primary dark:text-white">
+        <Link to="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <img src="/logo.png" alt="SchemeSetu" className="h-8 sm:h-9 w-auto" />
+          <span className="whitespace-nowrap font-heading text-base sm:text-lg font-extrabold tracking-tight text-primary dark:text-white">
             {t('appName')}
           </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6">
+        {/* Desktop Navigation Links. Tablets (under 1280px) have no room for them beside the name: they are in the menu. */}
+        <nav className="hidden xl:flex items-center gap-6">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const active = isActive(link.path);
@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`flex items-center gap-1.5 text-sm font-semibold transition-colors py-1 border-b-2 ${
+                className={`flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold transition-colors py-1 border-b-2 ${
                   active
                     ? 'border-secondary text-secondary dark:text-sky-400 dark:border-sky-400'
                     : 'border-transparent text-on-surface-variant hover:text-secondary dark:text-zinc-400 dark:hover:text-white'
@@ -70,7 +70,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Right Action Menu */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex max-xl:ml-auto items-center gap-3">
           <LanguageSwitcher />
           <SimpleModeToggle />
           <ThemeToggle />
@@ -109,17 +109,19 @@ export const Navbar: React.FC = () => {
           )}
         </div>
 
-        {/* Mobile Hamburger Control (for non-nav links like Lang & Theme toggles) */}
-        <div className="flex md:hidden items-center gap-2">
-          <SimpleModeToggle />
-          <ThemeToggle />
+        {/* Menu button on phones and tablets; phones also keep text size and theme here */}
+        <div className="flex xl:hidden md:ml-2 items-center gap-1 sm:gap-2">
+          <div className="flex md:hidden items-center gap-1.5 sm:gap-2">
+            <SimpleModeToggle />
+            <ThemeToggle />
+          </div>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? t('closeMenu') : t('openMenu')}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
-            className="p-2 text-on-surface-variant dark:text-zinc-400 focus:outline-none"
+            className="p-2 rounded-lg text-on-surface-variant dark:text-zinc-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -129,7 +131,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer (Only shown when open) */}
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="md:hidden border-t border-outline-variant bg-white dark:bg-zinc-900 dark:border-zinc-800 p-4 space-y-4 transition-all">
+        <div id="mobile-menu" className="xl:hidden border-t border-outline-variant bg-white dark:bg-zinc-900 dark:border-zinc-800 p-4 space-y-4 transition-all">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <Link
@@ -148,7 +150,8 @@ export const Navbar: React.FC = () => {
             ))}
           </div>
 
-          <div className="pt-4 border-t border-outline-variant dark:border-zinc-800 flex flex-col gap-3">
+          {/* From tablet size up these are in the bar itself */}
+          <div className="md:hidden pt-4 border-t border-outline-variant dark:border-zinc-800 flex flex-col gap-3">
             <div className="flex justify-between items-center px-3">
               <span className="text-sm font-medium text-on-surface-variant dark:text-zinc-400">{t('shLanguage')}</span>
               <LanguageSwitcher />

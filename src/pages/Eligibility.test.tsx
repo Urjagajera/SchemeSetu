@@ -120,3 +120,31 @@ describe('Eligibility wizard: screen readers hear what each question is', () => 
     expect(within(screen.getByRole('group', { name: 'Gender' })).getByRole('button', { name: 'Male' }).getAttribute('aria-pressed')).toBe('true');
   });
 });
+
+/**
+ * Found on the live site on 2026-12-05: "Next" on step 2 became the submit button in the middle of the click (React reused
+ * the same button), so a real browser sent the form and skipped step 3. jsdom doesn't do that, so the test checks the cause.
+ */
+describe('Eligibility wizard: step 3 is never skipped', () => {
+  const toStep2 = async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><Eligibility /></MemoryRouter>);
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    return user;
+  };
+
+  it('the "Next" button is not turned into the submit button', async () => {
+    const user = await toStep2();
+    const next = screen.getByRole('button', { name: 'Next' });
+    await user.click(next);
+    expect(screen.getByRole('button', { name: 'Find Schemes' })).not.toBe(next);
+    expect(next.isConnected).toBe(false);
+  });
+
+  it('Enter in the income box goes to step 3 instead of sending the form', async () => {
+    await toStep2();
+    fireEvent.submit(document.querySelector('form') as HTMLFormElement);
+    expect(text()).toContain('Social Category');
+    expect(mocks.getEligibleSchemesPage).not.toHaveBeenCalled();
+  });
+});

@@ -5,7 +5,7 @@ import { chatService, WELCOME_TEXT } from '../services/chatService';
 import { ChatConversation, ChatMessage } from '../types';
 import Sidebar from '../components/Sidebar';
 import { VoiceButton } from '../components/VoiceButton';
-import { useReadAloud } from '../hooks/useReadAloud';
+import { useReadAloud, textLanguage } from '../hooks/useReadAloud';
 import { usePreferences } from '../contexts/PreferencesContext';
 import { spokenText } from '../utils/spokenText';
 import { 
@@ -46,7 +46,7 @@ export const AIAssistant: React.FC = () => {
   const { readAnswersAloud, setReadAnswersAloud } = usePreferences();
   const toggleReading = (id: string, text: string) => {
     if (readAloud.readingId === id) readAloud.stop();
-    else readAloud.speak(id, spokenText(text), language);
+    else readAloud.speak(id, spokenText(text), textLanguage(spokenText(text)));
   };
 
   // Suggested Questions
@@ -94,7 +94,7 @@ export const AIAssistant: React.FC = () => {
     const last = messages[messages.length - 1];
     if (seen.convId === activeConvId && messages.length > seen.count && last?.sender === 'ai') {
       setAnnouncement(last.text.replace(/\*\*/g, '')); // without the bold markers, which would be read out
-      if (readAnswersAloud) readAloud.speak(last.id, spokenText(last.text), language);
+      if (readAnswersAloud) readAloud.speak(last.id, spokenText(last.text), textLanguage(spokenText(last.text)));
     }
     seenRef.current = { convId: activeConvId, count: messages.length };
     // The count, not the array: messages are pushed onto the same array, so its identity never changes.
@@ -474,6 +474,11 @@ export const AIAssistant: React.FC = () => {
                         </button>
                       )}
                     </div>
+                    {readAloud.failure?.id === msg.id && (
+                      <p role="status" className="px-1 text-xs font-semibold text-on-surface-variant dark:text-zinc-400">
+                        {t(readAloud.failure.reason === 'no-voice' ? 'raNoVoiceAnswer' : 'raNoSound')}
+                      </p>
+                    )}
                   </div>
                 </motion.div>
               );

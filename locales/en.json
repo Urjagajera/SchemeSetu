@@ -593,6 +593,8 @@
   "raNoVoiceGu": "No Gujarati voice on this device: switch this section to English to hear it.",
   "raNoVoiceHi": "No Hindi voice on this device: switch this section to English to hear it.",
   "raNoVoiceEn": "No English voice on this device.",
+  "raNoSound": "No sound came out. Check the volume, or open this page in Chrome or Edge.",
+  "raNoVoiceAnswer": "This device has no voice for this language. Switch to English and ask again to hear the answer.",
   "carryOpen": "What to carry",
   "carryTitle": "What to carry",
   "carrySummary": "{needed} documents still needed for your {schemes} saved schemes.",

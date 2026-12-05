@@ -25,20 +25,29 @@ export const ReadAloudButton: React.FC<Props> = ({ id, text, lang, reader }) => 
   if (!reader.supported || !text.trim()) return null;
   const active = reader.readingId === id;
 
+  const noVoiceText = t(lang === 'gu' ? 'raNoVoiceGu' : lang === 'hi' ? 'raNoVoiceHi' : 'raNoVoiceEn');
+
   if (!reader.hasVoice(lang)) {
     return (
       <span className="print:hidden text-xs font-semibold text-on-surface-variant dark:text-zinc-500" data-testid={`read-${id}-novoice`}>
-        {t(lang === 'gu' ? 'raNoVoiceGu' : lang === 'hi' ? 'raNoVoiceHi' : 'raNoVoiceEn')}
+        {noVoiceText}
       </span>
     );
   }
 
   if (!active) {
     return (
-      <button type="button" className={`print:hidden ${btn}`} onClick={() => reader.speak(id, text, lang)} aria-label={t('raRead')}>
-        <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="hidden sm:inline">{t('raRead')}</span>
-      </button>
+      <span className="print:hidden inline-flex flex-wrap items-center justify-end gap-2">
+        {reader.failure?.id === id && (
+          <span role="status" className="text-xs font-semibold text-on-surface-variant dark:text-zinc-400">
+            {reader.failure.reason === 'no-voice' ? noVoiceText : t('raNoSound')}
+          </span>
+        )}
+        <button type="button" className={btn} onClick={() => reader.speak(id, text, lang)} aria-label={t('raRead')}>
+          <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">{t('raRead')}</span>
+        </button>
+      </span>
     );
   }
 
